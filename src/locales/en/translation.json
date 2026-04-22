@@ -1,0 +1,16 @@
+{
+  "nav": {
+    "experience": "Experience",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Senior Frontend Engineer",
+    "subtitle": "Building scalable architectures."
+  },
+  "sentinel": {
+    "title": "Sentinel Code Reviewer",
+    "status": "Analyzing...",
+    "finding_critical": "Critical Error",
+    "finding_success": "Success"
+  }
+}

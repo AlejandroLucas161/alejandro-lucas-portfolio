@@ -1,0 +1,39 @@
+{
+  "nav": {
+    "experience": "Experiencia",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "title": "Ingeniero Senior Frontend",
+    "subtitle": "Arquitecturas escalables y producto de calidad."
+  },
+  "sentinel": {
+    "title": "Sentinel Code Reviewer",
+    "status": "Analizando...",
+    "finding_critical": "Error crítico",
+    "finding_success": "Correcto"
+  },
+  "experience": {
+    "title": "Experiencia Seleccionada",
+    "metafar": {
+      "company": "Metafar",
+      "role": "Senior Frontend Developer",
+      "description": "Liderazgo en la creación de una librería de componentes compartida para 4 productos web/mobile.",
+      "tags": [
+        "React Native",
+        "Zustand",
+        "Design Systems"
+      ]
+    },
+    "librodepases": {
+      "company": "Librodepases",
+      "role": "JR/SSR Frontend Developer",
+      "description": "Optimización de código heredado y resolución de problemas críticos en una startup de alto crecimiento.",
+      "tags": [
+        "Problem Solving",
+        "Legacy Code",
+        "React"
+      ]
+    }
+  }
+}
