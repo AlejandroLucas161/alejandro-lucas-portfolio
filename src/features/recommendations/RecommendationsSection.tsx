@@ -26,17 +26,17 @@ function RecommendationComment({
       className="border-l-2 border-line pl-5 sm:pl-6"
     >
       <header className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-        <p className="text-sm font-semibold text-ink [overflow-wrap:normal] hyphens-none">
+        <p className="text-sm font-semibold text-ink wrap-normal hyphens-none">
           {t(`recommendations.items.${itemKey}.author`)}
         </p>
         {company ? (
-          <p className="text-xs font-medium text-ink-faint [overflow-wrap:normal] hyphens-none">
+          <p className="text-xs font-medium text-ink-faint wrap-normal hyphens-none">
             · {company}
           </p>
         ) : null}
       </header>
 
-      <blockquote className="mt-2.5 text-pretty text-[0.9375rem] leading-relaxed text-ink-soft [overflow-wrap:normal] hyphens-none">
+      <blockquote className="mt-2.5 text-pretty text-[0.9375rem] leading-relaxed text-ink-soft wrap-normal hyphens-none">
         {t(`recommendations.items.${itemKey}.quote`)}
       </blockquote>
     </motion.article>
