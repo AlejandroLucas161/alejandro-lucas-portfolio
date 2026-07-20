@@ -1,6 +1,7 @@
 {
   "nav": {
     "experience": "Experience",
+    "recommendations": "Recommendations",
     "contact": "Contact",
     "brand_home": "Alejandro Lucas — home",
     "switch_to_english": "Switch interface to English",
@@ -13,8 +14,16 @@
     "experience": "{{years}} years of experience",
     "keywords": "React · TypeScript · Product-oriented · Problem solving · Team collaboration",
     "tagline": "I build scalable web and mobile apps with React and TypeScript: clean code, strong UX, and a clear product focus.",
-    "direction": "I've worked across squads, led technical discussions, and shipped critical features. I use Cursor and Claude Code daily to move faster on delivery and reviews without dropping judgment. Conversational English.",
+    "body": "I bring Cursor and Claude Code into my daily work to speed up development, debugging, and reviews, while keeping full control and technical judgment on every delivery. I work across squads and technical discussions. Conversational English."
+  },
+  "contact": {
+    "section_title": "Contact",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
     "linkedin": "LinkedIn"
+  },
+  "location": {
+    "buenos_aires": "Capital Federal, Buenos Aires, Argentina"
   },
   "meta": {
     "title": "Alejandro Lucas | Senior Frontend Engineer",
@@ -98,9 +107,9 @@
     "title": "Sentinel Code Reviewer",
     "status": "Analyzing Jira + branch integration…",
     "finding_critical": "Critical finding",
-    "finding_critical_body": "[AUDIT] Branch `feat/payments` ↔ Jira ticket PAY-204: race condition in the verification flow; merge blocked until contracts and state handling align.",
+    "finding_critical_body": "[AUDIT] Branch `feat/payments` ↔ Jira ticket PAY-204: race condition in the verification flow. Merge blocked until contracts and state handling align.",
     "finding_success": "Structured review",
-    "finding_success_body": "[FLOW] Suggestions and findings grouped by commit; diff ready for clear, pedagogical, traceable Code Review.",
+    "finding_success_body": "[FLOW] Suggestions and findings grouped by commit. Diff ready for clear, pedagogical, traceable Code Review.",
     "review_ready": "Review ready: sentinel-report.md"
   },
   "experience": {
@@ -144,7 +153,7 @@
         "company": "Libro de Pases"
       },
       "carlos": {
-        "quote": "Solid with React and web applications; integrates very well in team environments.",
+        "quote": "Solid with React and web applications. Integrates very well in team environments.",
         "author": "Carlos Miquilena",
         "company": "Libro de Pases"
       },
@@ -160,6 +169,7 @@
       "linkedin": "LinkedIn",
       "github": "GitHub",
       "email": "Email",
+      "whatsapp": "WhatsApp",
       "x": "X",
       "instagram": "Instagram",
       "youtube": "YouTube",

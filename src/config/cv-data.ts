@@ -2,6 +2,7 @@ export type SocialPlatform =
   | 'linkedin'
   | 'github'
   | 'email'
+  | 'whatsapp'
   | 'x'
   | 'instagram'
   | 'youtube'
@@ -57,10 +58,10 @@ export type ExperienceKey = (typeof EXPERIENCE_ORDER)[number];
 
 /** Orden de recomendaciones (copy en i18n `recommendations.items.*`). */
 export const RECOMMENDATION_ORDER = [
-  'marianella',
   'florencia',
   'carlos',
   'hermes',
+  'marianella',
 ] as const;
 
 export type RecommendationKey = (typeof RECOMMENDATION_ORDER)[number];
@@ -102,7 +103,12 @@ export type CvData = Readonly<{
     email: string;
     linkedin: string;
     github: string;
+    /** E.164 sin +: código país + móvil AR (549…) */
+    phoneE164: string;
+    whatsapp: string;
   }>;
+  /** Clave i18n `location.*` — ciudad / región. */
+  locationKey: 'buenos_aires';
   socials: readonly SocialLink[];
   availability: Readonly<{
     status: AvailabilityStatus;
@@ -119,7 +125,10 @@ export const CV_DATA = {
     email: 'alejandrolucas161@gmail.com',
     linkedin: 'https://www.linkedin.com/in/alejandrolucas161/',
     github: 'https://github.com/AlejandroLucas161',
+    phoneE164: '5491123913985',
+    whatsapp: 'https://wa.me/5491123913985',
   },
+  locationKey: 'buenos_aires',
   socials: [
     {
       platform: 'linkedin',
@@ -132,6 +141,10 @@ export const CV_DATA = {
     {
       platform: 'email',
       href: 'mailto:alejandrolucas161@gmail.com',
+    },
+    {
+      platform: 'whatsapp',
+      href: 'https://wa.me/5491123913985',
     },
   ],
   availability: {

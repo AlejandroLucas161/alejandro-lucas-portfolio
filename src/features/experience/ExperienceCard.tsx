@@ -24,14 +24,14 @@ export function ExperienceCard({ experienceKey }: ExperienceCardProps) {
       transition={{ duration: 0.35 }}
       className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:bg-surface-hover"
     >
-      <p className="text-lg font-bold leading-snug tracking-tight text-ink [overflow-wrap:normal] hyphens-none">
+      <h3 className="text-lg font-bold leading-snug tracking-tight text-ink [overflow-wrap:normal] hyphens-none">
         {t(`experience.${experienceKey}.company`)}
-      </p>
+      </h3>
       <p className="mt-1 text-sm font-semibold text-accent [overflow-wrap:normal] hyphens-none">
         {t(`experience.${experienceKey}.role`)}
       </p>
 
-      <p className="mt-4 flex-1 text-pretty leading-relaxed text-ink-faint [overflow-wrap:normal] hyphens-none">
+      <p className="mt-4 flex-1 text-pretty text-[0.9375rem] leading-relaxed text-ink-soft [overflow-wrap:normal] hyphens-none">
         {t(`experience.${experienceKey}.description`)}
       </p>
 
@@ -39,7 +39,7 @@ export function ExperienceCard({ experienceKey }: ExperienceCardProps) {
         {tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-md border border-line bg-canvas px-2.5 py-1 text-xs font-semibold text-ink-soft"
+            className="rounded-md border border-line-strong/70 bg-canvas px-2.5 py-1 text-xs font-semibold text-ink"
           >
             {tag}
           </span>

@@ -1,44 +1,84 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import {
   RECOMMENDATION_ORDER,
   type RecommendationKey,
 } from '@/config/cv-data';
 
-function RecommendationCard({
+function TimelineCopy({
   itemKey,
-  ariaHidden,
 }: Readonly<{
   itemKey: RecommendationKey;
-  ariaHidden?: boolean;
 }>) {
   const { t } = useTranslation();
   const company = t(`recommendations.items.${itemKey}.company`);
 
   return (
-    <article
-      aria-hidden={ariaHidden || undefined}
-      className="flex w-[min(20rem,85vw)] shrink-0 flex-col rounded-2xl border border-line bg-surface p-5"
-    >
-      <blockquote className="h-[5.75rem] text-pretty text-[0.9375rem] leading-relaxed text-ink-soft [overflow-wrap:normal] hyphens-none">
+    <article>
+      <p className="text-base font-bold leading-snug tracking-tight text-ink [overflow-wrap:normal] hyphens-none sm:text-lg">
+        {t(`recommendations.items.${itemKey}.author`)}
+      </p>
+      {company ? (
+        <p className="mt-1 text-xs font-medium text-accent [overflow-wrap:normal] hyphens-none">
+          {company}
+        </p>
+      ) : null}
+      <blockquote className="mt-3 text-pretty text-sm leading-relaxed text-ink-soft [overflow-wrap:normal] hyphens-none sm:text-[0.9375rem]">
         “{t(`recommendations.items.${itemKey}.quote`)}”
       </blockquote>
-      <footer className="mt-3 border-t border-line pt-3">
-        <p className="text-sm font-semibold leading-snug text-ink [overflow-wrap:normal] hyphens-none">
-          {t(`recommendations.items.${itemKey}.author`)}
-        </p>
-        <p className="mt-1 min-h-[1rem] text-xs font-medium leading-snug text-ink-faint [overflow-wrap:normal] hyphens-none">
-          {company || '\u00a0'}
-        </p>
-      </footer>
     </article>
+  );
+}
+
+function RecommendationTimelineItem({
+  itemKey,
+  index,
+  isLast,
+}: Readonly<{
+  itemKey: RecommendationKey;
+  index: number;
+  isLast: boolean;
+}>) {
+  const isLeft = index % 2 === 0;
+  const spacing = isLast ? '' : 'pb-10 md:pb-14';
+
+  return (
+    <motion.li
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.35 }}
+    >
+      {/* Mobile: spine left, text right */}
+      <div className={`grid grid-cols-[2rem_1fr] gap-x-4 md:hidden ${spacing}`}>
+        <div className="relative flex justify-center pt-1.5" aria-hidden>
+          <span className="size-3 shrink-0 rounded-full bg-accent ring-4 ring-canvas" />
+        </div>
+        <TimelineCopy itemKey={itemKey} />
+      </div>
+
+      {/* Desktop: alternating sides around center spine */}
+      <div
+        className={`hidden md:grid md:grid-cols-[1fr_2.5rem_1fr] ${spacing}`}
+      >
+        <div className="pr-8 text-right">
+          {isLeft ? <TimelineCopy itemKey={itemKey} /> : null}
+        </div>
+        <div className="relative flex justify-center pt-1.5" aria-hidden>
+          <span className="size-3.5 shrink-0 rounded-full bg-accent ring-4 ring-canvas" />
+        </div>
+        <div className="pl-8 text-left">
+          {!isLeft ? <TimelineCopy itemKey={itemKey} /> : null}
+        </div>
+      </div>
+    </motion.li>
   );
 }
 
 export function RecommendationsSection() {
   const { t } = useTranslation();
-  const track = [...RECOMMENDATION_ORDER, ...RECOMMENDATION_ORDER];
 
   return (
     <section
@@ -53,26 +93,36 @@ export function RecommendationsSection() {
         {t('recommendations.title')}
       </h2>
 
-      <div className="group relative mt-8 -mx-6 overflow-hidden px-6">
-        <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-canvas to-transparent sm:w-16"
+      <ol className="relative mt-12">
+        {/* Continuous spine: mobile (left) */}
+        <span
           aria-hidden
+          className="pointer-events-none absolute top-2 bottom-6 left-[0.9375rem] w-px bg-line md:hidden"
         />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-canvas to-transparent sm:w-16"
+        <span
           aria-hidden
+          className="pointer-events-none absolute bottom-0 left-[0.9375rem] h-6 w-px bg-gradient-to-b from-line to-transparent md:hidden"
         />
 
-        <div className="recommendations-marquee flex w-max items-stretch gap-5 py-1 group-hover:[animation-play-state:paused]">
-          {track.map((key, index) => (
-            <RecommendationCard
-              key={`${key}-${index}`}
-              itemKey={key}
-              ariaHidden={index >= RECOMMENDATION_ORDER.length}
-            />
-          ))}
-        </div>
-      </div>
+        {/* Continuous spine: desktop (center) */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute top-2 bottom-6 left-1/2 hidden w-px -translate-x-1/2 bg-line md:block"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 left-1/2 hidden h-6 w-px -translate-x-1/2 bg-gradient-to-b from-line to-transparent md:block"
+        />
+
+        {RECOMMENDATION_ORDER.map((key, index) => (
+          <RecommendationTimelineItem
+            key={key}
+            itemKey={key}
+            index={index}
+            isLast={index === RECOMMENDATION_ORDER.length - 1}
+          />
+        ))}
+      </ol>
     </section>
   );
 }

@@ -55,22 +55,15 @@ body {
     linear-gradient(180deg, var(--color-canvas) 0%, var(--color-canvas-deep) 100%);
 }
 
-@keyframes recommendations-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
+@media print {
+  nav,
+  .print\:hidden {
+    display: none !important;
   }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
 
-.recommendations-marquee {
-  animation: recommendations-marquee 42s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .recommendations-marquee {
-    animation: none;
+  body {
+    background: #fff !important;
+    color: #111 !important;
   }
 }
 
