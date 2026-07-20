@@ -36,13 +36,13 @@ export const LanguageSwitcher = () => {
       aria-label={
         targetIsEn ? t('nav.switch_to_english') : t('nav.switch_to_spanish')
       }
-      className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900/50 hover:bg-slate-800 hover:border-emerald-500/50 transition-all group"
+      className="group flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 transition-colors hover:bg-surface-hover"
     >
       <Languages
         size={14}
-        className="text-slate-400 group-hover:text-emerald-400"
+        className="text-ink-faint transition-colors group-hover:text-accent"
       />
-      <span className="text-[10px] font-bold tracking-widest text-slate-300 uppercase">
+      <span className="text-[10px] font-bold uppercase tracking-widest text-ink-soft">
         {targetIsEn ? t('nav.locale_code_en') : t('nav.locale_code_es')}
       </span>
     </motion.button>

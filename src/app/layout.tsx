@@ -1,12 +1,12 @@
-import { Roboto } from 'next/font/google';
+import { DM_Sans } from 'next/font/google';
 import './globals.css';
 import { AppProviders } from './providers';
 import { getRequestLocale } from '@/lib/server-locale';
 
-const roboto = Roboto({
-  weight: ['400', '500', '700', '900'],
+const dmSans = DM_Sans({
   subsets: ['latin'],
   display: 'swap',
+  variable: '--font-dm-sans',
 });
 
 export default async function RootLayout({
@@ -18,7 +18,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={roboto.className} suppressHydrationWarning>
+      <body className={`${dmSans.variable} font-sans antialiased`} suppressHydrationWarning>
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

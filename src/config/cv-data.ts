@@ -20,22 +20,30 @@ export type SocialLink = Readonly<{
   href: string;
 }>;
 
-export type CvStackCategoryId = 'frontend' | 'ai' | 'design';
+export type CvStackCategoryId =
+  | 'frontend'
+  | 'quality'
+  | 'ai'
+  | 'design'
+  | 'collaboration';
 
 export type CvStack = Readonly<{
   frontend: readonly string[];
+  quality: readonly string[];
   ai: readonly string[];
   design?: readonly string[];
+  collaboration: readonly string[];
   governance?: readonly string[];
-  learning?: readonly string[];
   [category: string]: readonly string[] | undefined;
 }>;
 
 /** Orden de grupos en la sección de stack (copy en i18n `stack.groups.*`). */
 export const STACK_CATEGORY_ORDER = [
   'frontend',
+  'quality',
   'ai',
   'design',
+  'collaboration',
 ] as const satisfies readonly CvStackCategoryId[];
 
 /** Orden de tarjetas en `experience.*` (i18n). */
@@ -46,6 +54,16 @@ export const EXPERIENCE_ORDER = [
 ] as const;
 
 export type ExperienceKey = (typeof EXPERIENCE_ORDER)[number];
+
+/** Orden de recomendaciones (copy en i18n `recommendations.items.*`). */
+export const RECOMMENDATION_ORDER = [
+  'marianella',
+  'florencia',
+  'carlos',
+  'hermes',
+] as const;
+
+export type RecommendationKey = (typeof RECOMMENDATION_ORDER)[number];
 
 export type EngineeringPrincipleIcon = 'shield' | 'zap' | 'box';
 
@@ -117,7 +135,7 @@ export const CV_DATA = {
     },
   ],
   availability: {
-    status: 'open_to_offers',
+    status: 'not_available',
   },
   stack: {
     /** Claves para `stack.skills.*` en i18n (misma lista en todos los idiomas). */
@@ -128,10 +146,28 @@ export const CV_DATA = {
       'tailwind',
       'zustand',
       'react_query',
+      'i18n',
+      'react_native',
+    ],
+    quality: [
+      'testing_library',
+      'jest',
+      'playwright',
+      'a11y',
+      'performance',
+      'sentry',
+      'ci_cd',
     ],
     ai: ['cursor', 'claude_code'],
-    design: ['atomic_design', 'shadcn'],
+    design: ['figma', 'atomic_design', 'shadcn', 'storybook'],
+    collaboration: [
+      'scrum',
+      'jira',
+      'trello',
+      'github',
+      'gitlab',
+      'bitbucket',
+    ],
     governance: ['SonarQube', 'Sentinel (Jira + branches)'],
-    learning: ['Node.js (NestJS)', 'PostgreSQL', 'System Architecture'],
   },
 } as const satisfies CvData;

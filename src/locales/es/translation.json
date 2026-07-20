@@ -11,21 +11,24 @@
   "hero": {
     "role": "Ingeniero senior frontend",
     "experience": "{{years}} años de experiencia",
-    "tagline": "Frontend con React y TypeScript: UI claras, datos bien modelados y decisiones técnicas con criterio.",
-    "direction": "Trabajo a diario con Cursor y Claude Code para acelerar desarrollo, automatizar revisiones y mantener el pensamiento crítico en cada entrega.",
+    "keywords": "React · TypeScript · Producto · Resolución de problemas · Trabajo en equipo",
+    "tagline": "Desarrollo aplicaciones web y mobile escalables con React y TypeScript: código limpio, buen UX y foco en valor de producto.",
+    "direction": "Trabajo en squads, discusiones técnicas y features críticas. Uso Cursor y Claude Code a diario para acelerar entregas y revisiones sin perder criterio. Inglés conversacional.",
     "linkedin": "LinkedIn"
   },
   "meta": {
     "title": "Alejandro Lucas | Ingeniero senior frontend",
-    "description": "Ingeniero frontend con 5 años de experiencia. React, TypeScript y flujo de trabajo con IA (Cursor, Claude Code)."
+    "description": "Ingeniero frontend con 5 años de experiencia. React, TypeScript, calidad de producto y flujo de trabajo con IA."
   },
   "stack": {
     "section_title": "Conocimientos y herramientas",
-    "lead": "Stack frontend sólido y uso diario de IA para entregar más rápido sin bajar el listón. Abierto a sumar la tecnología que pida el equipo.",
+    "lead": "Stack frontend sólido, testing, design systems y metodologías de equipo. Abierto a sumar lo que pida el proyecto.",
     "groups": {
       "frontend": "Frontend",
+      "quality": "Producto y calidad",
       "ai": "IA y flujo de trabajo",
-      "design": "UI y design system"
+      "design": "UI y design system",
+      "collaboration": "Metodologías y colaboración"
     },
     "skills": {
       "react": "React",
@@ -34,10 +37,27 @@
       "tailwind": "Tailwind CSS",
       "zustand": "Zustand",
       "react_query": "React Query",
+      "i18n": "i18n",
+      "react_native": "React Native",
+      "testing_library": "Testing Library",
+      "jest": "Jest",
+      "playwright": "Playwright",
+      "a11y": "Accesibilidad (a11y)",
+      "performance": "Performance / Web Vitals",
+      "sentry": "Sentry",
+      "ci_cd": "CI/CD",
       "cursor": "Cursor",
       "claude_code": "Claude Code",
+      "figma": "Figma",
       "atomic_design": "Atomic Design",
-      "shadcn": "Shadcn/ui"
+      "shadcn": "Shadcn/ui",
+      "storybook": "Storybook",
+      "scrum": "Scrum",
+      "jira": "Jira",
+      "trello": "Trello",
+      "github": "GitHub",
+      "gitlab": "GitLab",
+      "bitbucket": "Bitbucket"
     }
   },
   "principles": {
@@ -92,7 +112,7 @@
       "tags": ["Zustand", "React Query", "Diseño atómico"]
     },
     "librodepases": {
-      "company": "Librodepases",
+      "company": "Libro de Pases",
       "role": "Desarrollador frontend JR/SSR",
       "description": "Etapa de formación intensiva en un entorno de alto crecimiento. Desarrollé una capacidad de aprendizaje acelerada y alto rendimiento bajo presión, resolviendo problemas técnicos en sistemas legacy y forjando bases sólidas en escalabilidad de startups.",
       "tags": ["Código legacy", "React", "Alta presión"]
@@ -110,10 +130,30 @@
       "detail": "Encaja en el flujo de revisión del equipo sin sustituir el criterio humano: ordena prioridades, documenta el contexto del diff y deja trazabilidad por commit para un Code Review más claro."
     }
   },
-  "philosophy": {
-    "title": "Liderazgo basado en la competencia y el respeto",
-    "lead": "No doy órdenes; propongo arquitecturas sólidas y fomento la autonomía técnica basada en la colaboración profesional y el respeto.",
-    "body": "Proceso colectivo entre adultos competentes: arquitectura clara, menos fricción y herramientas que liberen tiempo para el impacto en negocio."
+  "recommendations": {
+    "title": "Recomendaciones",
+    "items": {
+      "marianella": {
+        "quote": "Un desarrollador completo, con muy buen conocimiento técnico, compromiso con los plazos y capacidad de alinear al equipo.",
+        "author": "Marianella Gomez Luna",
+        "company": "Metafar"
+      },
+      "florencia": {
+        "quote": "Resuelve problemas del día a día, colabora bien con otros equipos y está siempre abierto a aprender y mejorar.",
+        "author": "Florencia Denise Fried",
+        "company": "Libro de Pases"
+      },
+      "carlos": {
+        "quote": "Sólido en React y aplicaciones web; se integra muy bien en entornos de equipo.",
+        "author": "Carlos Miquilena",
+        "company": "Libro de Pases"
+      },
+      "hermes": {
+        "quote": "Proactivo: propone mejoras pertinentes y es minucioso al revisar para que no queden dudas de ningún lado.",
+        "author": "Hermes Cortes Muñoz",
+        "company": "Libro de Pases"
+      }
+    }
   },
   "footer": {
     "social": {
