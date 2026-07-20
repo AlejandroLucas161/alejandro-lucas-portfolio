@@ -59,7 +59,7 @@ export function HomePageClient() {
           </div>
 
           <div className="flex items-center gap-6 md:justify-end">
-            <ul className="flex w-full items-center justify-between text-xs font-medium text-ink-soft md:w-auto md:gap-5 md:text-sm">
+            <ul className="flex w-full items-center justify-center gap-6 text-xs font-medium text-ink-soft md:w-auto md:justify-end md:gap-5 md:text-sm">
               <li>
                 <a
                   href="#experience"
@@ -74,14 +74,6 @@ export function HomePageClient() {
                   className="transition-colors hover:text-ink"
                 >
                   {t('nav.recommendations')}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="transition-colors hover:text-ink"
-                >
-                  {t('nav.contact')}
                 </a>
               </li>
             </ul>
@@ -135,6 +127,36 @@ export function HomePageClient() {
             <p className="mx-auto mt-5 text-sm font-medium text-ink-faint">
               {t(`location.${CV_DATA.locationKey}`)}
             </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={`mailto:${CV_DATA.contact.email}`}
+                className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-transparent px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-surface-hover"
+              >
+                <Mail className="size-4 shrink-0" aria-hidden />
+                {t('contact.email')}
+              </a>
+
+              <a
+                href={CV_DATA.contact.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-transparent px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-surface-hover"
+              >
+                <WhatsAppIcon className="size-4 shrink-0" />
+                {t('contact.whatsapp')}
+              </a>
+
+              <a
+                href={CV_DATA.contact.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-transparent px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-surface-hover"
+              >
+                <LinkedInIcon className="size-4 shrink-0" />
+                {t('contact.linkedin')}
+              </a>
+            </div>
           </motion.div>
         </section>
 
@@ -198,53 +220,6 @@ export function HomePageClient() {
         </section>
 
         <RecommendationsSection />
-
-        <section
-          id="contact"
-          className="scroll-mt-28 border-t border-line py-16 md:scroll-mt-24"
-          aria-labelledby="contact-heading"
-        >
-          <h2
-            id="contact-heading"
-            className="text-2xl font-bold tracking-tight text-ink md:text-3xl"
-          >
-            {t('contact.section_title')}
-          </h2>
-
-          <p className="mt-3 text-sm text-ink-faint">
-            {t(`location.${CV_DATA.locationKey}`)}
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={`mailto:${CV_DATA.contact.email}`}
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-on-accent transition-colors hover:bg-accent-hover"
-            >
-              <Mail className="size-4 shrink-0" aria-hidden />
-              {t('contact.email')}
-            </a>
-
-            <a
-              href={CV_DATA.contact.whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-transparent px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-surface-hover"
-            >
-              <WhatsAppIcon className="size-4 shrink-0" />
-              {t('contact.whatsapp')}
-            </a>
-
-            <a
-              href={CV_DATA.contact.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-transparent px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-surface-hover"
-            >
-              <LinkedInIcon className="size-4 shrink-0" />
-              {t('contact.linkedin')}
-            </a>
-          </div>
-        </section>
       </main>
 
       <Footer />
