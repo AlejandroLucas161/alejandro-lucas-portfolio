@@ -1,39 +1,136 @@
 {
   "nav": {
     "experience": "Experiencia",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "brand_home": "Alejandro Lucas — inicio",
+    "switch_to_english": "Cambiar la interfaz a inglés",
+    "switch_to_spanish": "Cambiar la interfaz a español",
+    "locale_code_en": "EN",
+    "locale_code_es": "ES"
   },
   "hero": {
-    "title": "Ingeniero Senior Frontend",
-    "subtitle": "Arquitecturas escalables y producto de calidad."
+    "role": "Ingeniero senior frontend",
+    "experience": "{{years}} años de experiencia",
+    "tagline": "Frontend con React y TypeScript: UI claras, datos bien modelados y decisiones técnicas con criterio.",
+    "direction": "Trabajo a diario con Cursor y Claude Code para acelerar desarrollo, automatizar revisiones y mantener el pensamiento crítico en cada entrega.",
+    "linkedin": "LinkedIn"
+  },
+  "meta": {
+    "title": "Alejandro Lucas | Ingeniero senior frontend",
+    "description": "Ingeniero frontend con 5 años de experiencia. React, TypeScript y flujo de trabajo con IA (Cursor, Claude Code)."
+  },
+  "stack": {
+    "section_title": "Conocimientos y herramientas",
+    "lead": "Stack frontend sólido y uso diario de IA para entregar más rápido sin bajar el listón. Abierto a sumar la tecnología que pida el equipo.",
+    "groups": {
+      "frontend": "Frontend",
+      "ai": "IA y flujo de trabajo",
+      "design": "UI y design system"
+    },
+    "skills": {
+      "react": "React",
+      "nextjs": "Next.js",
+      "typescript": "TypeScript",
+      "tailwind": "Tailwind CSS",
+      "zustand": "Zustand",
+      "react_query": "React Query",
+      "cursor": "Cursor",
+      "claude_code": "Claude Code",
+      "atomic_design": "Atomic Design",
+      "shadcn": "Shadcn/ui"
+    }
+  },
+  "principles": {
+    "section_title": "Principios de ingeniería",
+    "immutability": {
+      "title": "Inmutabilidad por defecto",
+      "body": "Flujos de datos predecibles para menos efectos colaterales."
+    },
+    "performance": {
+      "title": "Rendimiento primero",
+      "body": "Caché con React Query: la UI al ritmo del usuario, no de la red."
+    },
+    "atomic": {
+      "title": "Consistencia atómica",
+      "body": "Design System de componentes puros y paridad visual estricta."
+    }
+  },
+  "workflow": {
+    "section_title": "Flujo de trabajo profesional",
+    "discovery": {
+      "title": "Discovery y arquitectura",
+      "body": "Análisis de negocio previo a la implementación técnica."
+    },
+    "atomic_dev": {
+      "title": "Desarrollo atómico",
+      "body": "Construcción de UI desde componentes testeables y coherentes."
+    },
+    "sentinel_audit": {
+      "title": "Auditoría Sentinel",
+      "body": "Auditoría automatizada integrando Jira y análisis de ramas de Git."
+    },
+    "delivery": {
+      "title": "Entrega continua",
+      "body": "Despliegue automatizado con altos estándares de calidad."
+    }
   },
   "sentinel": {
-    "title": "Sentinel Code Reviewer",
-    "status": "Analizando...",
-    "finding_critical": "Error crítico",
-    "finding_success": "Correcto"
+    "title": "Sentinel — revisor de código",
+    "status": "Analizando integración Jira + ramas…",
+    "finding_critical": "Hallazgo crítico",
+    "finding_critical_body": "[AUDIT] Rama `feat/payments` ↔ ticket Jira PAY-204: condición de carrera en el flujo de verificación; el merge queda bloqueado hasta alinear contratos y estados.",
+    "finding_success": "Revisión estructurada",
+    "finding_success_body": "[FLOW] Sugerencias y hallazgos agrupados por commit; diff listo para un Code Review claro, pedagógico y trazable.",
+    "review_ready": "Revisión lista: sentinel-report.md"
   },
   "experience": {
-    "title": "Experiencia Seleccionada",
+    "title": "Experiencia",
     "metafar": {
       "company": "Metafar",
-      "role": "Senior Frontend Developer",
-      "description": "Liderazgo en la creación de una librería de componentes compartida para 4 productos web/mobile.",
-      "tags": [
-        "React Native",
-        "Zustand",
-        "Design Systems"
-      ]
+      "role": "Desarrollador frontend senior",
+      "description": "Responsable de la arquitectura y consistencia visual de un Design System basado en Atomic Design para 3 productos web. Optimicé la performance mediante una migración estratégica a Zustand y React Query, simplificando el flujo de datos y eliminando la complejidad innecesaria.",
+      "tags": ["Zustand", "React Query", "Diseño atómico"]
     },
     "librodepases": {
       "company": "Librodepases",
-      "role": "JR/SSR Frontend Developer",
-      "description": "Optimización de código heredado y resolución de problemas críticos en una startup de alto crecimiento.",
-      "tags": [
-        "Problem Solving",
-        "Legacy Code",
-        "React"
-      ]
+      "role": "Desarrollador frontend JR/SSR",
+      "description": "Etapa de formación intensiva en un entorno de alto crecimiento. Desarrollé una capacidad de aprendizaje acelerada y alto rendimiento bajo presión, resolviendo problemas técnicos en sistemas legacy y forjando bases sólidas en escalabilidad de startups.",
+      "tags": ["Código legacy", "React", "Alta presión"]
+    },
+    "startup_usa": {
+      "company": "FanSpark",
+      "role": "Desarrollador frontend",
+      "description": "En FanSpark desarrollé funcionalidades clave en una plataforma de contenido dinámico para el mercado estadounidense. Implementé integraciones con Stripe para la gestión de pagos y flujos de verificación de identidad, adaptándome a estándares de calidad internacionales. Ejercicio de precisión técnica donde la seguridad del usuario y la fluidez del proceso fueron la prioridad absoluta.",
+      "tags": ["Stripe", "Identidad", "Mercado EE. UU."]
+    },
+    "sentinel_feature": {
+      "title": "Sentinel",
+      "role": "Metodología de auditoría",
+      "description": "Metodología de auditoría asistida por IA para validación de código contra tickets de Jira y ramas de Git.",
+      "detail": "Encaja en el flujo de revisión del equipo sin sustituir el criterio humano: ordena prioridades, documenta el contexto del diff y deja trazabilidad por commit para un Code Review más claro."
+    }
+  },
+  "philosophy": {
+    "title": "Liderazgo basado en la competencia y el respeto",
+    "lead": "No doy órdenes; propongo arquitecturas sólidas y fomento la autonomía técnica basada en la colaboración profesional y el respeto.",
+    "body": "Proceso colectivo entre adultos competentes: arquitectura clara, menos fricción y herramientas que liberen tiempo para el impacto en negocio."
+  },
+  "footer": {
+    "social": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "email": "Correo",
+      "x": "X",
+      "instagram": "Instagram",
+      "youtube": "YouTube",
+      "website": "Web"
+    },
+    "availability_label": "Disponibilidad",
+    "availability": {
+      "available": "Disponible",
+      "open_to_offers": "Abierto a propuestas",
+      "not_available": "No disponible",
+      "freelance_only": "Solo freelance"
     }
   }
 }

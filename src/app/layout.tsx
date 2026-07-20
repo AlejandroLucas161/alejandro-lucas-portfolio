@@ -1,7 +1,7 @@
-import type { Metadata } from 'next';
 import { Roboto } from 'next/font/google';
 import './globals.css';
 import { AppProviders } from './providers';
+import { getRequestLocale } from '@/lib/server-locale';
 
 const roboto = Roboto({
   weight: ['400', '500', '700', '900'],
@@ -9,18 +9,15 @@ const roboto = Roboto({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'Alejandro Lucas | Senior Frontend Engineer',
-  description: 'Portfolio de Alejandro Lucas - Senior Frontend Developer',
-};
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getRequestLocale();
+
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <body className={roboto.className} suppressHydrationWarning>
         <AppProviders>{children}</AppProviders>
       </body>

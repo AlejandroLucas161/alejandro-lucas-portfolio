@@ -1,16 +1,136 @@
 {
   "nav": {
     "experience": "Experience",
-    "contact": "Contact"
+    "contact": "Contact",
+    "brand_home": "Alejandro Lucas — home",
+    "switch_to_english": "Switch interface to English",
+    "switch_to_spanish": "Switch interface to Spanish",
+    "locale_code_en": "EN",
+    "locale_code_es": "ES"
   },
   "hero": {
-    "title": "Senior Frontend Engineer",
-    "subtitle": "Building scalable architectures."
+    "role": "Senior Frontend Engineer",
+    "experience": "{{years}} years of experience",
+    "tagline": "Frontend with React and TypeScript: clear UIs, well-modeled data, and technical decisions with judgment.",
+    "direction": "I work daily with Cursor and Claude Code to ship faster, automate reviews, and keep critical thinking in every delivery.",
+    "linkedin": "LinkedIn"
+  },
+  "meta": {
+    "title": "Alejandro Lucas | Senior Frontend Engineer",
+    "description": "Frontend engineer with 5 years of experience. React, TypeScript, and an AI-assisted workflow (Cursor, Claude Code)."
+  },
+  "stack": {
+    "section_title": "Skills and tools",
+    "lead": "A solid frontend stack plus daily AI use to move faster without lowering the bar. Ready to pick up whatever the team needs.",
+    "groups": {
+      "frontend": "Frontend",
+      "ai": "AI and workflow",
+      "design": "UI and design system"
+    },
+    "skills": {
+      "react": "React",
+      "nextjs": "Next.js",
+      "typescript": "TypeScript",
+      "tailwind": "Tailwind CSS",
+      "zustand": "Zustand",
+      "react_query": "React Query",
+      "cursor": "Cursor",
+      "claude_code": "Claude Code",
+      "atomic_design": "Atomic Design",
+      "shadcn": "Shadcn/ui"
+    }
+  },
+  "principles": {
+    "section_title": "Engineering principles",
+    "immutability": {
+      "title": "Immutability by default",
+      "body": "Predictable data flows to keep side effects under control."
+    },
+    "performance": {
+      "title": "Performance-first",
+      "body": "Strategic caching with React Query—the UI matches user pace, not the network."
+    },
+    "atomic": {
+      "title": "Atomic consistency",
+      "body": "Pure component Design System with strict visual parity."
+    }
+  },
+  "workflow": {
+    "section_title": "Professional workflow",
+    "discovery": {
+      "title": "Discovery & architecture",
+      "body": "Business analysis before technical implementation."
+    },
+    "atomic_dev": {
+      "title": "Atomic development",
+      "body": "UI built from testable, coherent components."
+    },
+    "sentinel_audit": {
+      "title": "Sentinel audit",
+      "body": "Automated audit integrating Jira and Git branch analysis."
+    },
+    "delivery": {
+      "title": "Continuous delivery",
+      "body": "Automated deployment with high quality standards."
+    }
   },
   "sentinel": {
     "title": "Sentinel Code Reviewer",
-    "status": "Analyzing...",
-    "finding_critical": "Critical Error",
-    "finding_success": "Success"
+    "status": "Analyzing Jira + branch integration…",
+    "finding_critical": "Critical finding",
+    "finding_critical_body": "[AUDIT] Branch `feat/payments` ↔ Jira ticket PAY-204: race condition in the verification flow; merge blocked until contracts and state handling align.",
+    "finding_success": "Structured review",
+    "finding_success_body": "[FLOW] Suggestions and findings grouped by commit; diff ready for clear, pedagogical, traceable Code Review.",
+    "review_ready": "Review ready: sentinel-report.md"
+  },
+  "experience": {
+    "title": "Experience",
+    "metafar": {
+      "company": "Metafar",
+      "role": "Senior Frontend Developer",
+      "description": "Owned architecture and visual consistency for an Atomic Design–based Design System across 3 web products. Improved performance through a deliberate migration to Zustand and React Query, simplifying data flow and removing unnecessary complexity.",
+      "tags": ["Zustand", "React Query", "Atomic Design"]
+    },
+    "librodepases": {
+      "company": "Librodepases",
+      "role": "JR/SSR Frontend Developer",
+      "description": "Intensive formative stage in a high-growth environment. Built fast learning and strong performance under pressure by solving technical issues in legacy systems, with a solid foundation in how startups scale products.",
+      "tags": ["Legacy code", "React", "High pressure"]
+    },
+    "startup_usa": {
+      "company": "FanSpark",
+      "role": "Frontend Developer",
+      "description": "At FanSpark I shipped key features on a dynamic content platform for the US market. Implemented Stripe for payments and identity verification flows, meeting international quality expectations. A precision exercise where user security and a smooth end-to-end process were the absolute priority.",
+      "tags": ["Stripe", "Identity", "US market"]
+    },
+    "sentinel_feature": {
+      "title": "Sentinel",
+      "role": "Audit methodology",
+      "description": "AI-assisted audit methodology for validating code against Jira tickets and Git branches.",
+      "detail": "It fits the team's review flow without replacing human judgment: surfaces priorities, captures diff context, and keeps commit-level traceability for clearer Code Review."
+    }
+  },
+  "philosophy": {
+    "title": "Leadership grounded in competence and respect",
+    "lead": "I don't give orders—I propose solid architectures and foster technical autonomy through professional collaboration and mutual respect.",
+    "body": "A collective practice among competent adults: clear architecture, less friction, and tooling that frees time for business impact."
+  },
+  "footer": {
+    "social": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "email": "Email",
+      "x": "X",
+      "instagram": "Instagram",
+      "youtube": "YouTube",
+      "website": "Website"
+    },
+    "availability_label": "Availability",
+    "availability": {
+      "available": "Available",
+      "open_to_offers": "Open to offers",
+      "not_available": "Not available",
+      "freelance_only": "Freelance only"
+    }
   }
 }
