@@ -1,11 +1,11 @@
 'use client';
 
-import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { LanguageSwitcher } from '@/ds/atoms';
 import { ExperienceCard, Footer, RecommendationsSection } from '@/features';
 import { CV_DATA, EXPERIENCE_ORDER, STACK_CATEGORY_ORDER } from '@/config/cv-data';
+import { scrollToTop } from '@/lib/scroll-to-top';
 
 export function HomePageClient() {
   const { t } = useTranslation();
@@ -15,17 +15,24 @@ export function HomePageClient() {
       <div className="pointer-events-none absolute inset-0 bg-page-glow" aria-hidden />
 
       <nav className="fixed top-0 z-50 w-full border-b border-line/80 bg-canvas/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
-          <Link
-            href="/"
-            aria-label={t('nav.brand_home')}
-            className="shrink-0 text-xl font-bold tracking-tighter text-ink transition-colors hover:text-accent"
-          >
-            AL<span className="text-accent">.</span>
-          </Link>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-3 md:h-16 md:flex-row md:items-center md:justify-between md:gap-6 md:py-0">
+          <div className="flex items-center justify-between md:contents">
+            <a
+              href="#top"
+              onClick={scrollToTop}
+              aria-label={t('nav.brand_home')}
+              className="shrink-0 text-xl font-bold tracking-tighter text-ink transition-colors hover:text-accent"
+            >
+              AL<span className="text-accent">.</span>
+            </a>
 
-          <div className="flex min-w-0 items-center gap-3 sm:gap-6">
-            <ul className="flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1 text-xs font-medium text-ink-soft sm:gap-x-5 sm:text-sm">
+            <div className="md:hidden">
+              <LanguageSwitcher />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-6 md:justify-end">
+            <ul className="flex w-full items-center justify-between text-xs font-medium text-ink-soft md:w-auto md:gap-5 md:text-sm">
               <li>
                 <a
                   href="#experience"
@@ -52,15 +59,17 @@ export function HomePageClient() {
               </li>
             </ul>
 
-            <LanguageSwitcher />
+            <div className="hidden shrink-0 md:block">
+              <LanguageSwitcher />
+            </div>
           </div>
         </div>
       </nav>
 
-      <main className="relative mx-auto max-w-6xl px-6 pb-20">
+      <main className="relative mx-auto max-w-6xl px-6">
         <section
           id="home"
-          className="relative scroll-mt-24 overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-14"
+          className="relative scroll-mt-28 overflow-hidden pt-28 pb-16 md:scroll-mt-24 md:pt-24 lg:pt-28"
           aria-labelledby="hero-name"
         >
           <motion.div
@@ -107,16 +116,16 @@ export function HomePageClient() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-40px' }}
-          className="scroll-mt-24 border-t border-line pt-10"
+          className="scroll-mt-28 border-t border-line py-16 md:scroll-mt-24"
           aria-labelledby="stack-heading"
         >
           <h2
             id="stack-heading"
-            className="mb-3 text-xs font-bold uppercase tracking-widest text-ink-faint"
+            className="text-2xl font-bold tracking-tight text-ink md:text-3xl"
           >
             {t('stack.section_title')}
           </h2>
-          <p className="max-w-2xl text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
+          <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
             {t('stack.lead')}
           </p>
 
@@ -148,7 +157,7 @@ export function HomePageClient() {
 
         <section
           id="experience"
-          className="mt-24 scroll-mt-24 border-t border-line pt-10"
+          className="scroll-mt-28 border-t border-line py-16 md:scroll-mt-24"
         >
           <h2 className="text-2xl font-bold tracking-tight text-ink md:text-3xl">
             {t('experience.title')}
@@ -165,7 +174,7 @@ export function HomePageClient() {
 
         <section
           id="contact"
-          className="mt-24 scroll-mt-24 border-t border-line pt-10"
+          className="scroll-mt-28 border-t border-line pt-16 pb-8 md:scroll-mt-24"
           aria-labelledby="contact-heading"
         >
           <h2

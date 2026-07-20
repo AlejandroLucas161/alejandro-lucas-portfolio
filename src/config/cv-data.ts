@@ -102,6 +102,7 @@ export type CvData = Readonly<{
   contact: Readonly<{
     email: string;
     linkedin: string;
+    linkedinRecommendations: string;
     github: string;
     /** E.164 sin +: código país + móvil AR (549…) */
     phoneE164: string;
@@ -124,6 +125,8 @@ export const CV_DATA = {
   contact: {
     email: 'alejandrolucas161@gmail.com',
     linkedin: 'https://www.linkedin.com/in/alejandrolucas161/',
+    linkedinRecommendations:
+      'https://www.linkedin.com/in/alejandrolucas161/details/recommendations/',
     github: 'https://github.com/AlejandroLucas161',
     phoneE164: '5491123913985',
     whatsapp: 'https://wa.me/5491123913985',

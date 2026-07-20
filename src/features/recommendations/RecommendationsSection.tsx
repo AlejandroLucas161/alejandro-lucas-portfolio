@@ -1,13 +1,15 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
+  CV_DATA,
   RECOMMENDATION_ORDER,
   type RecommendationKey,
 } from '@/config/cv-data';
 
-function TimelineCopy({
+function RecommendationComment({
   itemKey,
 }: Readonly<{
   itemKey: RecommendationKey;
@@ -16,64 +18,28 @@ function TimelineCopy({
   const company = t(`recommendations.items.${itemKey}.company`);
 
   return (
-    <article>
-      <p className="text-base font-bold leading-snug tracking-tight text-ink [overflow-wrap:normal] hyphens-none sm:text-lg">
-        {t(`recommendations.items.${itemKey}.author`)}
-      </p>
-      {company ? (
-        <p className="mt-1 text-xs font-medium text-accent [overflow-wrap:normal] hyphens-none">
-          {company}
-        </p>
-      ) : null}
-      <blockquote className="mt-3 text-pretty text-sm leading-relaxed text-ink-soft [overflow-wrap:normal] hyphens-none sm:text-[0.9375rem]">
-        “{t(`recommendations.items.${itemKey}.quote`)}”
-      </blockquote>
-    </article>
-  );
-}
-
-function RecommendationTimelineItem({
-  itemKey,
-  index,
-  isLast,
-}: Readonly<{
-  itemKey: RecommendationKey;
-  index: number;
-  isLast: boolean;
-}>) {
-  const isLeft = index % 2 === 0;
-  const spacing = isLast ? '' : 'pb-10 md:pb-14';
-
-  return (
-    <motion.li
-      initial={{ opacity: 0, y: 12 }}
+    <motion.article
+      initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.35 }}
+      transition={{ duration: 0.3 }}
+      className="border-l-2 border-line pl-5 sm:pl-6"
     >
-      {/* Mobile: spine left, text right */}
-      <div className={`grid grid-cols-[2rem_1fr] gap-x-4 md:hidden ${spacing}`}>
-        <div className="relative flex justify-center pt-1.5" aria-hidden>
-          <span className="size-3 shrink-0 rounded-full bg-accent ring-4 ring-canvas" />
-        </div>
-        <TimelineCopy itemKey={itemKey} />
-      </div>
+      <header className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <p className="text-sm font-semibold text-ink [overflow-wrap:normal] hyphens-none">
+          {t(`recommendations.items.${itemKey}.author`)}
+        </p>
+        {company ? (
+          <p className="text-xs font-medium text-ink-faint [overflow-wrap:normal] hyphens-none">
+            · {company}
+          </p>
+        ) : null}
+      </header>
 
-      {/* Desktop: alternating sides around center spine */}
-      <div
-        className={`hidden md:grid md:grid-cols-[1fr_2.5rem_1fr] ${spacing}`}
-      >
-        <div className="pr-8 text-right">
-          {isLeft ? <TimelineCopy itemKey={itemKey} /> : null}
-        </div>
-        <div className="relative flex justify-center pt-1.5" aria-hidden>
-          <span className="size-3.5 shrink-0 rounded-full bg-accent ring-4 ring-canvas" />
-        </div>
-        <div className="pl-8 text-left">
-          {!isLeft ? <TimelineCopy itemKey={itemKey} /> : null}
-        </div>
-      </div>
-    </motion.li>
+      <blockquote className="mt-2.5 text-pretty text-[0.9375rem] leading-relaxed text-ink-soft [overflow-wrap:normal] hyphens-none">
+        {t(`recommendations.items.${itemKey}.quote`)}
+      </blockquote>
+    </motion.article>
   );
 }
 
@@ -83,7 +49,7 @@ export function RecommendationsSection() {
   return (
     <section
       id="recommendations"
-      className="mt-24 scroll-mt-24 border-t border-line pt-10"
+      className="scroll-mt-28 border-t border-line py-16 md:scroll-mt-24"
       aria-labelledby="recommendations-heading"
     >
       <h2
@@ -93,36 +59,23 @@ export function RecommendationsSection() {
         {t('recommendations.title')}
       </h2>
 
-      <ol className="relative mt-12">
-        {/* Continuous spine: mobile (left) */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute top-2 bottom-6 left-[0.9375rem] w-px bg-line md:hidden"
-        />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute bottom-0 left-[0.9375rem] h-6 w-px bg-gradient-to-b from-line to-transparent md:hidden"
-        />
-
-        {/* Continuous spine: desktop (center) */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute top-2 bottom-6 left-1/2 hidden w-px -translate-x-1/2 bg-line md:block"
-        />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute bottom-0 left-1/2 hidden h-6 w-px -translate-x-1/2 bg-gradient-to-b from-line to-transparent md:block"
-        />
-
-        {RECOMMENDATION_ORDER.map((key, index) => (
-          <RecommendationTimelineItem
-            key={key}
-            itemKey={key}
-            index={index}
-            isLast={index === RECOMMENDATION_ORDER.length - 1}
-          />
+      <div className="mt-10 max-w-2xl space-y-8">
+        {RECOMMENDATION_ORDER.map((key) => (
+          <RecommendationComment key={key} itemKey={key} />
         ))}
-      </ol>
+      </div>
+
+      <p className="mt-10">
+        <a
+          href={CV_DATA.contact.linkedinRecommendations}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+        >
+          {t('recommendations.linkedin')}
+          <ArrowUpRight className="size-4" aria-hidden />
+        </a>
+      </p>
     </section>
   );
 }
